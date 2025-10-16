@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<p>Autó szerkesztése</p>
+	
+	<p th:text="${editCarDto.carDto}"></p>
+	    <form action="/admin/car/edit/finish" method="post">
+
+	        <input type="hidden" name="carId" th:value="${editCarDto.getCarDto().getId()}" />
+	        <input type="hidden" name="apiKey" value="${editCarDto.getApiKey()}" />
+	
+	        <label>Típus: <input type="text" name="type" th:value="${editCarDto.getCarDto().getType()}" required></label><br>
+	        <label>Rendszám: <input type="text" name="plateNumber" th:value="${editCarDto.getCarDto().getPlateNumber()}" required></label><br>
+	        <label>Szín: <input type="text" name="color" th:value="${editCarDto.getCarDto().getColor()}" required></label><br>
+	
+	        <input type="hidden" name="active" value="false" />
+	        <label>Aktív: <input type="checkbox" name="active" value="true" th:checked="${editCarDto.getCarDto().getActive()}"/></label><br>	
+	        <label>Napi díj (Ft): <input type="number" name="fee" th:value="${editCarDto.getCarDto().getFee()}" required></label><br>
+	
+	        <input type="submit" value="Mentés" />
+	    </form>
+	    
+    <p>Kép feltöltése</p>
+    
+	    <form action="/admin/car/edit/upload" enctype="multipart/form-data" method="post">
+	    	<input type="hidden" name="carId" th:value="${carDto.getId()}" />
+	       	<input type="hidden" name="apiKey" th:value="${apiKey}" />      
+	        <input type="file" name="imageFile" />
+	        <input type="submit" value="Feltöltés" />
+	   	</form>
+    	   
+	    
+	<div th:if="${carDto.getMmageBase64 != null}">
+	    <p>Kép:</p>
+	    <img th:src="'data:image/jpeg;base64,' + ${carDto.getImageBase64()}" width="250"/>
+	</div>
+	
+</body>
+</html>

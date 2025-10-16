@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<div th:if="${adminDto == null}">
+		<p>Hibás API kulcs!</p>
+	</div>
+
+	<div th:if="${adminDto != null}">
+		<p>Foglalások</p>
+		    <table>        
+	            <tr>
+	                <th>Autó típusa</th>
+	                <th>Rendszám</th>
+	                <th>Kezdő dátum</th>
+	                <th>Végdátum</th>
+	                <th>Név</th>
+	                <th>Cím</th>
+	                <th>Email</th>
+	                <th>Telefon</th>
+	            </tr>
+		       	       
+	            <tr th:each="res : ${adminDto.getReservationsDto()}">
+	                <td th:text="${res.getCarDto().getType()}"></td>
+	                <td th:text="${res.getCarDto().getPlateNumber()}"></td>
+	                <td th:text="${res.getStartDate()}"></td>
+	                <td th:text="${res.getEndDate()}"></td>
+	                <td th:text="${res.getUserName()}"></td>
+	                <td th:text="${res.getUserAddress()}"></td>
+	                <td th:text="${res.getUserEmail()}"></td>
+	                <td th:text="${res.getUserPhone()}"></td>
+	            </tr>	      
+		    </table>
+	
+	    <p>Autók</p>
+		    <table>
+	            <tr>
+	                <th>Típus</th>
+	                <th>Rendszám</th>
+	                <th>Szín</th>
+	                <th>Napi díj</th>
+	            </tr>
+		        	        
+				<tr th:each="car : ${adminDto.getCarsDto()}">
+	                <td th:text="${car.getType()}"></td>
+	                <td th:text="${car.getPlateNumber()}"></td>
+	                <td th:text="${car.getColor()}"></td>
+	                <td th:text="${car.getFee()}"></td>
+	                <td>
+				        <a th:href="@{/admin/car/edit/start(carId=${car.getId()}, apiKey=${apiKey})}">Szerkesztés</a>
+				    </td>
+		        </tr>
+		    </table>
+	</div>
+
+
+	<p>Új autó hozzáadása</p>
+		
+		<form action="/admin/car/add" method="post">
+
+			<label>API kulcs: <input type="text" name="apiKey" required></label><br>
+		    <label>Típus: <input type="text" name="type" required></label><br>
+		    <label>Rendszám: <input type="text" name="plateNumber" required></label><br>
+		    <label>Szín: <input type="text" name="color" required></label><br>
+		    <input type="hidden" name="active" value="false">
+		    <label>Aktív: <input type="checkbox" name="active" value="true"></label><br>
+		    <label>Napi díj (Ft): <input type="number" name="fee" required></label><br>
+		
+		    <input type="submit" value="Mentés">
+		</form>
+
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<p>Foglalás véglegesítése</p>
+
+    <div th:if="${resDto != null}">
+
+        <p>Autó típusa: <input type="text" th:value="${resDto.carsDto[0].getType()}"/></p>
+        <p>Rendszám: <input type="text" th:value="${resDto.carsDto[0].getPlateNumber()}"/></p>
+        <p>Szín: <input type="text" th:value="${resDto.carsDto[0].getColor()}"/></p>
+        <p>Napi díj: <input type="text" th:value="${resDto.carsDto[0].getFee()}"/> Ft</p>
+
+        <form th:action="@{/car/finalizeres}" method="post">
+           
+            <input type="hidden" name="carId" th:value="${resDto.carsDto[0].getId()}" />
+            <input type="hidden" name="startDate" th:value="${resDto.getStartDate()}" />
+            <input type="hidden" name="endDate" th:value="${resDto.getEndDate()}" />
+
+            
+            <label>Név:</label><br/>
+            <input type="text" name="userName" required /><br/><br/>
+
+            <label>Email:</label><br/>
+            <input type="email" name="userEmail" required /><br/><br/>
+
+            <label>Cím:</label><br/>
+            <input type="text" name="userAddress" required /><br/><br/>
+
+            <label>Telefonszám:</label><br/>
+            <input type="text" name="userPhone" required /><br/><br/>
+            
+            
+			<p>Foglalandó napok száma: 
+			<input type="number" th:value="${resDto.getDays()}" readonly />
+			</p>
+			<p>Foglalás teljes összege: 
+			<input type="number" th:value="${resDto.getTotalFee()}" readonly /> Ft
+			</p>
+            <input type="submit" value="Véglegesítés">
+        </form>
+
+    </div>
+
+    <div th:if="${resDto == null}">
+        <p>Nincs ilyen autó.</p>
+    </div>
+
+</body>
+</html>

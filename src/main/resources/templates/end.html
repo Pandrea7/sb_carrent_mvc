@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<p>Foglalás eredménye</p>
+
+    <div th:if="${errorDto.getCode() == 1}">
+        <p>A foglalás sikeresen megtörtént!</p>
+        <a href="/">Vissza a főoldalra</a>
+    </div>
+
+    <div th:if="${errorDto.getCode() == 0}">
+        <p>A kiválasztott autó már foglalt ezen az időszakon belül!</p>
+        <a href="/">Próbálja újra</a>
+    </div>
+	
+
+</body>
+</html>

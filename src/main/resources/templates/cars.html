@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+
+	<p>Autókölcsönző</p>
+	
+		<div th:if="${resDto == null}">
+			<form action="/cars" method="get">
+		        <label for="startDate">Kezdő dátum:</label>
+		        <input type="date" name="startDate" required>
+		
+		        <label for="endDate">Befejező dátum:</label>
+		        <input type="date" name="endDate" required>
+		
+		        <input type="submit" value="Keresés">
+		    </form>
+	    </div>
+	    
+	    
+	    <div th:if="${resDto != null}">
+		   
+		    <div th:if="${resDto.getCarsDto().isEmpty()}">
+		        <p>Nincs szabad autó a megadott időszakban.</p>
+		    </div>
+	    
+	    
+			<table th:if="${!resDto.getCarsDto().isEmpty()}">
+				<tr>
+					<th>Típus</th>
+	                <th>Rendszám</th>
+	                <th>Szín</th>
+	                <th>Díj (Ft/nap)</th>
+	                <th>Foglalás</th>
+				</tr>
+				  
+				<tr th:each="car : ${resDto.getCarsDto()}">
+					<td th:text="${car.getType()}"></td>
+					<td th:text="${car.getPlateNumber()}"></td>
+					<td th:text="${car.getColor()}"></td>
+					<td th:text="${car.getFee()}"></td>
+					<td>
+	                    <form th:action="@{/cars/startres}" method="post">
+	                        <input type="hidden" name="carId" th:value="${car.getId()}" />
+	                        <input type="hidden" name="startDate" th:value="${resDto.getStartDate()}" />
+	                        <input type="hidden" name="endDate" th:value="${resDto.getEndDate()}" />
+	                       
+	                        <input type="submit" value="Foglalás">
+	                    </form>
+	                </td>
+	            </tr>
+			</table>
+		</div>
+
+</body>
+</html>
